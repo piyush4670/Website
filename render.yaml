@@ -1,0 +1,16 @@
+# Render Blueprint — deploys APEX Motors as a free web service.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: apex-motors
+    runtime: node
+    plan: free
+    branch: arena/01a02a4b-website
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/cars
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.3
+      - key: AUTH_SECRET
+        generateValue: true # Render generates a secure random secret
