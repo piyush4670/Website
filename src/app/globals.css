@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   APEX design tokens
+--------------------------------------------------------------------------- */
+@theme {
+  /* Colors */
+  --color-carbon-950: #060709;
+  --color-carbon-900: #0b0d10;
+  --color-carbon-850: #101318;
+  --color-carbon-800: #14181e;
+  --color-carbon-700: #1d232b;
+  --color-carbon-600: #2a323c;
+  --color-carbon-500: #3d4854;
+  --color-steel-400: #6b7684;
+  --color-steel-300: #97a1ae;
+  --color-steel-200: #c3cad3;
+  --color-steel-100: #e6e9ed;
+  --color-accent-500: #22d3ee;
+  --color-accent-400: #4fdfF5;
+  --color-accent-600: #0ea5c4;
+  --color-danger: #f0564f;
+  --color-success: #3ecf8e;
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 700ms;
+
+  /* Radii */
+  --radius-card: 1rem;
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px -8px rgb(34 211 238 / 0.35);
+  --shadow-card: 0 20px 60px -20px rgb(0 0 0 / 0.7);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-carbon-950);
+  color: var(--color-steel-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(34 211 238 / 0.25);
+}
+
+/* Subtle film-grain noise overlay */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Custom scrollbar (subtle) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-carbon-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-carbon-600);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-carbon-500);
+}
+
+/* Typographic helpers */
+.text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.text-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-accent-500);
+}
+
+/* Glass panel */
+.glass {
+  background: rgb(16 19 24 / 0.66);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgb(255 255 255 / 0.07);
+}
+
+/* Hairline divider */
+.hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.12),
+    transparent
+  );
+  height: 1px;
+}
+
+/* Hide the native cursor when the custom one is active */
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button {
+  cursor: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-carbon-800) 25%,
+    var(--color-carbon-700) 50%,
+    var(--color-carbon-800) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
